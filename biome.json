@@ -5,6 +5,8 @@
 		"includes": [
 			"!**/.pnpm-store",
 			"!**/.turbo",
+			"!**/.astro",
+			"!**/dist",
 			"!**/cjs",
 			"!**/coverage",
 			"!**/esm",
