@@ -1,0 +1,72 @@
+---
+title: resolve.imports
+description: Resolve a package.json "imports" specifier without reading the file system.
+template: splash
+hero:
+  tagline: Turn a "#" import into its package.json target, without reading the file system.
+  actions:
+    - text: API reference
+      link: /resolve.imports/reference/
+      icon: right-arrow
+    - text: Matching rules and limits
+      link: /resolve.imports/matching/
+      icon: document
+      variant: minimal
+---
+
+## What it does
+
+A `package.json` can map specifiers that start with `#` to other paths, in its
+[`imports` field](https://nodejs.org/api/packages.html#subpath-imports).
+`resolve(manifest, specifier)` looks a specifier up in that field and returns the target string.
+You pass the parsed `package.json` in, so the library reads no files.
+
+```ts
+import { resolve } from 'resolve.imports'
+
+const manifest = {
+	content: {
+		imports: {
+			'#supports-color': {
+				node: './vendor/supports-color/index.js',
+				default: './vendor/supports-color/browser.js'
+			},
+			'#internal/*.js': './src/internal/*.js'
+		}
+	}
+}
+
+console.log(resolve(manifest, '#internal/a.js')) // => './src/internal/a.js'
+console.log(resolve(manifest, '#supports-color')) // => './vendor/supports-color/browser.js'
+console.log(resolve(manifest, '#supports-color', { conditions: ['node'] })) // => './vendor/supports-color/index.js'
+resolve(manifest, '#missing') // => throws TypeError [ERR_PACKAGE_IMPORT_NOT_DEFINED]
+```
+
+## Do you need it?
+
+It is for tools that must map `#` specifiers themselves, such as a custom module resolver,
+or code that works on a `package.json` it holds in memory.
+
+It is the wrong tool when:
+
+- You only run code in Node.js. Node.js resolves `#` imports itself.
+- You need the same answer Node.js gives in every case. Some inputs
+  [differ from Node.js](/resolve.imports/matching/#differences-from-nodejs).
+- You need a file path you can open. The result is the string from `package.json`, with `*` filled in.
+  The library does not join it to the package folder or check that the file exists.
+
+## Install
+
+```sh
+npm install resolve.imports
+```
+
+The repository publishes a second package, `pattern-key-compare`: the sort order for keys that contain `*`.
+`resolve.imports` depends on it. Install it only if you call
+[`patternKeyCompare`](/resolve.imports/reference/#patternkeycompare) yourself.
+
+```sh
+npm install pattern-key-compare
+```
+
+Both packages ship ES module and CommonJS builds with type declarations, and declare Node.js 20 or later.
