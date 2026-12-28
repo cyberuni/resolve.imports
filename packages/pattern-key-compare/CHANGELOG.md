@@ -1,5 +1,12 @@
 # pattern-key-compare
 
+## 2.0.2
+
+### Patch Changes
+
+- 66f3788: Point the package `homepage` at the new website, https://cyberuni.github.io/resolve.imports/.
+- 2f9a14c: Include `CHANGELOG.md` in the published package.
+
 ## 2.0.1
 
 ### Patch Changes
