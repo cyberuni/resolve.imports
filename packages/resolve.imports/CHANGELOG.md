@@ -1,5 +1,15 @@
 # resolve.imports
 
+## 2.0.5
+
+### Patch Changes
+
+- 66f3788: Point the package `homepage` at the new website, https://cyberuni.github.io/resolve.imports/.
+- 2f9a14c: Include `CHANGELOG.md` in the published package.
+- Updated dependencies [66f3788]
+- Updated dependencies [2f9a14c]
+  - pattern-key-compare@2.0.2
+
 ## 2.0.4
 
 ### Patch Changes
